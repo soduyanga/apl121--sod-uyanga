@@ -10,7 +10,8 @@
 - Цэс, функцээр задалсан бүтэц
 ## Хийх 5 функц
 1. addHousehold: айл нэмэх
-2. searchByName: нэрээр хайх
-3. sortByDay: өдрөөр эрэмбэлэх
-4. calcFood: хүнсний тооцоо
+2. listHousehold
+3. searchByName: нэрээр хайх
+4. sortByDay: өдрөөр эрэмбэлэх
+5. calcFood: хүнсний тооцоо
 0. Гарах
