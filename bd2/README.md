@@ -13,4 +13,4 @@
 2. searchByName: нэрээр хайх
 3. sortByDay: өдрөөр эрэмбэлэх
 4. calcFood: хүнсний тооцоо
-5. loadData / saveData: файл
+0. Гарах
