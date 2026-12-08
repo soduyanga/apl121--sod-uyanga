@@ -9,9 +9,9 @@
 - Хайлт, эрэмбэлэлт, рекурсив тооцоо
 - Цэс, функцээр задалсан бүтэц
 ## Хийх 5 функц
-1. addHousehold: айл нэмэх
-2. listHousehold
-3. searchByName: нэрээр хайх
+1. Айл нэмэх(addHousehold)
+2. Айл жагсаах( listHousehold
+3. Нэрээр хайх(searchbyname)
 4. sortByDay: өдрөөр эрэмбэлэх
 5. calcFood: хүнсний тооцоо
 0. Гарах
