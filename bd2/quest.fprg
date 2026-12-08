@@ -1,0 +1,164 @@
+<?xml version="1.0"?>
+<flowgorithm fileversion="4.2">
+    <attributes>
+        <attribute name="name" value="quest"/>
+        <attribute name="authors" value="Lenovo"/>
+        <attribute name="about" value=""/>
+        <attribute name="saved" value="2026-12-08 05:59:26 PM"/>
+        <attribute name="created" value="TGVub3ZvO0RFU0tUT1AtNEFISFJNTDsyMDI2LTEyLTA1OzA5OjMyOjAwIFBNOzI5ODI="/>
+        <attribute name="edited" value="TGVub3ZvO0RFU0tUT1AtNEFISFJNTDsyMDI2LTEyLTA4OzA1OjU5OjI2IFBNOzQ7MzEwOQ=="/>
+    </attributes>
+    <function name="Main" type="None" variable="">
+        <parameters/>
+        <body>
+            <declare name="choice" type="Integer" array="False" size=""/>
+            <declare name="housename, address" type="String" array="True" size="100"/>
+            <declare name="visitday, guests" type="Integer" array="True" size="100"/>
+            <declare name="n, i" type="Integer" array="False" size=""/>
+            <assign variable="n" expression="0"/>
+            <assign variable="choice" expression="-1"/>
+            <while expression="choice!=0">
+                <output expression="&quot;&#1047;&#1086;&#1083;&#1075;&#1086;&#1083;&#1090; &#1090;&#1257;&#1083;&#1257;&#1074;&#1083;&#1257;&#1075;&#1095;&quot;" newline="True"/>
+                <output expression="&quot;1. &#1040;&#1081;&#1083; &#1073;&#1199;&#1088;&#1090;&#1075;&#1101;&#1093;&quot;" newline="True"/>
+                <output expression="&quot;2. &#1041;&#1199;&#1088;&#1090;&#1075;&#1101;&#1089;&#1101;&#1085; &#1072;&#1081;&#1083;&#1091;&#1091;&#1076; &#1093;&#1072;&#1088;&#1072;&#1093;&quot;" newline="True"/>
+                <output expression="&quot;3. &#1040;&#1081;&#1083; &#1093;&#1072;&#1081;&#1093;&quot;" newline="True"/>
+                <output expression="&quot;4. &#1047;&#1086;&#1083;&#1075;&#1086;&#1093; &#1257;&#1076;&#1088;&#1080;&#1081;&#1085; &#1093;&#1091;&#1074;&#1072;&#1072;&#1088;&#1100;&quot;" newline="True"/>
+                <output expression="&quot;5. &#1061;&#1199;&#1085;&#1089; &#1090;&#1086;&#1086;&#1094;&#1086;&#1093;&quot;" newline="True"/>
+                <output expression="&quot;0. &#1043;&#1072;&#1088;&#1072;&#1093;&quot;" newline="True"/>
+                <input variable="choice"/>
+                <if expression="choice==1">
+                    <then>
+                        <output expression="&quot; &#1040;&#1081;&#1083;&#1080;&#1081;&#1085; &#1085;&#1101;&#1088;&#1080;&#1081;&#1075; &#1086;&#1088;&#1091;&#1091;&#1083;&#1085;&#1072; &#1091;&#1091;? &quot;" newline="True"/>
+                        <input variable="housename[n]"/>
+                        <output expression="&quot; &#1040;&#1081;&#1083;&#1080;&#1081;&#1085; &#1093;&#1072;&#1103;&#1075;&#1080;&#1081;&#1075; &#1086;&#1088;&#1091;&#1091;&#1083;&#1085;&#1072; &#1091;&#1091;? &quot;" newline="True"/>
+                        <input variable="address[n]"/>
+                        <output expression="&quot; &#1047;&#1086;&#1083;&#1075;&#1086;&#1093; &#1257;&#1076;&#1088;&#1080;&#1081;&#1075; &#1086;&#1088;&#1091;&#1091;&#1083;&#1085;&#1072; &#1091;&#1091;? &quot;" newline="True"/>
+                        <input variable="visitday[n]"/>
+                        <output expression="&quot; &#1047;&#1086;&#1083;&#1075;&#1086;&#1093; &#1093;&#1199;&#1084;&#1199;&#1199;&#1089;&#1080;&#1081;&#1085; &#1090;&#1086;&#1086;? &quot;" newline="True"/>
+                        <input variable="guests[n]"/>
+                        <assign variable="n" expression="n+1"/>
+                        <output expression="&quot; &#1040;&#1084;&#1078;&#1080;&#1083;&#1090;&#1090;&#1072;&#1081; &#1073;&#1199;&#1088;&#1090;&#1075;&#1101;&#1083;&#1101;&#1101;. &quot;" newline="True"/>
+                    </then>
+                    <else>
+                        <if expression="choice==2">
+                            <then>
+                                <if expression="n==0">
+                                    <then>
+                                        <output expression="&quot; &#1041;&#1199;&#1088;&#1090;&#1075;&#1101;&#1083;&#1090;&#1101;&#1081; &#1072;&#1081;&#1083; &#1073;&#1072;&#1081;&#1093;&#1075;&#1199;&#1081; &quot;" newline="True"/>
+                                    </then>
+                                    <else>
+                                        <output expression="&quot; &#1040;&#1081;&#1083;&#1099;&#1085; &#1085;&#1101;&#1088;  | &#1061;&#1072;&#1103;&#1075;  | &#1256;&#1076;&#1257;&#1088;  | &#1047;&#1086;&#1083;&#1075;&#1086;&#1093; &#1093;&#1199;&#1084;&#1199;&#1199;&#1089;  &quot;" newline="True"/>
+                                        <for variable="i" start="0" end="n-1" direction="inc" step="1">
+                                            <output expression="housename[i]&amp; &quot;  | &quot;&amp;address[i]&amp;&quot;  | &quot;&amp;visitday[i]&amp;&quot;  | &quot;&amp;guests[i]" newline="True"/>
+                                        </for>
+                                    </else>
+                                </if>
+                            </then>
+                            <else>
+                                <if expression="choice==3">
+                                    <then>
+                                        <declare name="searchname" type="String" array="False" size=""/>
+                                        <output expression="&quot; &#1040;&#1081;&#1083;&#1080;&#1081;&#1085; &#1085;&#1101;&#1088;&#1080;&#1081;&#1075; &#1086;&#1088;&#1091;&#1091;&#1083;&#1085;&#1072; &#1091;&#1091;? &quot;" newline="True"/>
+                                        <input variable="searchname"/>
+                                        <output expression="&quot; &#1040;&#1081;&#1083;&#1099;&#1085; &#1085;&#1101;&#1088;  | &#1061;&#1072;&#1103;&#1075;  | &#1256;&#1076;&#1257;&#1088;  | &#1047;&#1086;&#1083;&#1075;&#1086;&#1093; &#1093;&#1199;&#1084;&#1199;&#1199;&#1089;  &quot;" newline="True"/>
+                                        <for variable="i" start="0" end="n-1" direction="inc" step="1">
+                                            <if expression="housename[i]==searchname">
+                                                <then>
+                                                    <output expression="housename[i]&amp; &quot;  | &quot;&amp;address[i]&amp;&quot;  | &quot;&amp;visitday[i]&amp;&quot;  | &quot;&amp;guests[i]" newline="True"/>
+                                                </then>
+                                                <else>
+                                                    <output expression="&quot; &#1054;&#1083;&#1076;&#1089;&#1086;&#1085;&#1075;&#1199;&#1081;. &quot;" newline="True"/>
+                                                </else>
+                                            </if>
+                                        </for>
+                                    </then>
+                                    <else>
+                                        <if expression="choice==4">
+                                            <then>
+                                                <call expression="sortbyday( visitday, housename, guests, n, address)"/>
+                                            </then>
+                                            <else>
+                                                <if expression="choice=5">
+                                                    <then>
+                                                        <call expression="calcFood(guests, n)"/>
+                                                    </then>
+                                                    <else>
+                                                        <if expression="choice=0">
+                                                            <then/>
+                                                            <else>
+                                                                <output expression="&quot; &#1041;&#1091;&#1088;&#1091;&#1091; &#1091;&#1090;&#1075;&#1072; &#1086;&#1088;&#1091;&#1091;&#1083;&#1089;&#1072;&#1085; &#1073;&#1072;&#1081;&#1085;&#1072;! &quot;" newline="True"/>
+                                                            </else>
+                                                        </if>
+                                                    </else>
+                                                </if>
+                                            </else>
+                                        </if>
+                                    </else>
+                                </if>
+                            </else>
+                        </if>
+                    </else>
+                </if>
+            </while>
+        </body>
+    </function>
+    <function name="calcFood" type="None" variable="">
+        <parameters>
+            <parameter name="guests" type="Integer" array="True"/>
+            <parameter name="n" type="Integer" array="False"/>
+        </parameters>
+        <body>
+            <declare name="i, totalguests, totalbuuz, meat, flour, buuzper" type="Integer" array="False" size=""/>
+            <assign variable="totalguests" expression="0"/>
+            <output expression="&quot; &#1053;&#1101;&#1075; &#1093;&#1199;&#1085;&#1076; &#1085;&#1086;&#1075;&#1076;&#1086;&#1093; &#1073;&#1091;&#1091;&#1079;&#1085;&#1099; &#1090;&#1086;&#1086;? &quot;" newline="True"/>
+            <input variable="buuzper"/>
+            <for variable="i" start="0" end="n-1" direction="inc" step="1">
+                <assign variable="totalguests" expression="totalguests+guests[i]"/>
+            </for>
+            <assign variable="totalbuuz" expression="totalguests*buuzper"/>
+            <assign variable="meat" expression="totalbuuz*20/1000.0"/>
+            <assign variable="flour" expression="totalbuuz*15.0/1000.0"/>
+            <output expression="&quot; &#1053;&#1080;&#1081;&#1090; &#1093;&#1101;&#1088;&#1101;&#1075;&#1090;&#1101;&#1081; &#1073;&#1091;&#1091;&#1079;: &quot;&amp;totalbuuz&amp;&quot; &#1096;&#1080;&#1088;&#1093;&#1101;&#1075;&quot;" newline="True"/>
+            <output expression="&quot; &#1053;&#1080;&#1081;&#1090; &#1093;&#1101;&#1088;&#1101;&#1075;&#1090;&#1101;&#1081; &#1084;&#1072;&#1093;: &quot;&amp;meat&amp; &quot;&#1082;&#1075;&quot;" newline="True"/>
+            <output expression="&quot; &#1053;&#1080;&#1081;&#1090; &#1093;&#1101;&#1088;&#1101;&#1075;&#1090;&#1101;&#1081; &#1075;&#1091;&#1088;&#1080;&#1083;: &quot;&amp;flour&amp; &quot;&#1082;&#1075;&quot;" newline="True"/>
+        </body>
+    </function>
+    <function name="sortbyday" type="None" variable="">
+        <parameters>
+            <parameter name="visitday" type="Integer" array="True"/>
+            <parameter name="housename" type="String" array="True"/>
+            <parameter name="guests" type="Integer" array="True"/>
+            <parameter name="n" type="Integer" array="False"/>
+            <parameter name="address" type="String" array="True"/>
+        </parameters>
+        <body>
+            <declare name="i, t, j" type="Integer" array="False" size=""/>
+            <declare name="t1" type="String" array="False" size=""/>
+            <for variable="i" start="0" end="n-2" direction="inc" step="1">
+                <for variable="j" start="0" end="n-i-2" direction="inc" step="1">
+                    <if expression="visitday[j]&gt;visitday[j+1]">
+                        <then>
+                            <assign variable="t" expression="visitday[j]"/>
+                            <assign variable="visitday[j]" expression="visitday[j+1]"/>
+                            <assign variable="visitday[j+1]" expression="t"/>
+                            <assign variable="t1" expression="housename[j]"/>
+                            <assign variable="housename[j]" expression="housename[j+1]"/>
+                            <assign variable="housename[j+1]" expression="t1"/>
+                            <assign variable="t1" expression="address[j]"/>
+                            <assign variable="address[j]" expression="address[j+1]"/>
+                            <assign variable="address[j+1]" expression="t1"/>
+                            <assign variable="t" expression="guests[j]"/>
+                            <assign variable="guests[j]" expression="guests[j+1]"/>
+                            <assign variable="guests[j+1]" expression="t"/>
+                        </then>
+                        <else/>
+                    </if>
+                </for>
+            </for>
+            <output expression="&quot; &#1040;&#1081;&#1083;&#1099;&#1085; &#1085;&#1101;&#1088;  | &#1061;&#1072;&#1103;&#1075;  | &#1256;&#1076;&#1257;&#1088;  | &#1047;&#1086;&#1083;&#1075;&#1086;&#1093; &#1093;&#1199;&#1084;&#1199;&#1199;&#1089;  &quot;" newline="True"/>
+            <for variable="i" start="0" end="n-1" direction="inc" step="1">
+                <output expression="housename[i]&amp; &quot;  | &quot;&amp;address[i]&amp;&quot;  | &quot;&amp;visitday[i]&amp;&quot;  | &quot;&amp;guests[i]" newline="True"/>
+            </for>
+        </body>
+    </function>
+</flowgorithm>
