@@ -46,9 +46,11 @@ int main(void) {
 void add_house(House houses[], int *n) {
     if (*n >= 100) { printf("Дүүрсэн байна.\n"); return; }
     printf("Нэр: "); 
-    scanf("%99s", houses[*n].housename);
+    fgets(h.housename, sizeof(h.housename), stdin);
+    h.housename[strcspn(h.housename, "\n")] = '\0';
     printf("Хаяг: ");
-    scanf("%99s", houses[*n].address);
+   fgets(h.address, sizeof(h.address), stdin);
+    h.address[strcspn(h.address, "\n")] = '\0';
     printf("Өдөр: "); 
    while (scanf("%d", &houses[*n].visitday) != 1 || houses[*n].visitday <= 0) {
     printf("Буруу утга! Өдөр: ");
@@ -72,7 +74,7 @@ void search_house(const House houses[], int n) {
     char name[100]; int found = 0;
     printf("Хайх нэр: "); scanf(" %99[^\n]", name);
     for (int i = 0; i < n; i++) {
-        if (strcmp(houses[i].housename, name) == 0) {
+       if (strcmp(houses[i].housename, name) == 0)  {
             printf("%s | %s | %d | %d\n", houses[i].housename, houses[i].address, houses[i].visitday, houses[i].guests);
             found = 1;
         }
