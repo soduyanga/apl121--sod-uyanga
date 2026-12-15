@@ -44,20 +44,21 @@ int main(void) {
 }
 
 void add_house(House houses[], int *n) {
+    House h;
     if (*n >= 100) { printf("Дүүрсэн байна.\n"); return; }
     printf("Нэр: "); 
-    fgets(h.housename, sizeof(h.housename), stdin);
-    h.housename[strcspn(h.housename, "\n")] = '\0';
+    scanf("%99s",houses[*n].housename); 
     printf("Хаяг: ");
-   fgets(h.address, sizeof(h.address), stdin);
-    h.address[strcspn(h.address, "\n")] = '\0';
+    scanf("%99s", houses[*n].address);
     printf("Өдөр: "); 
    while (scanf("%d", &houses[*n].visitday) != 1 || houses[*n].visitday <= 0) {
-    printf("Буруу утга! Өдөр: ");
+    printf("Буруу утга! ");
+       return;
     }
     printf("Зочид: ");
     while (scanf("%d", &houses[*n].guests) != 1 || houses[*n].guests < 0) {
-    printf("Буруу утга! Зочид: ");
+    printf("Буруу утга! ");
+        return;
     }
     (*n)++;
     printf("Бүртгэгдлээ.\n");
