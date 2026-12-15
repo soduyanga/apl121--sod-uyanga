@@ -9,13 +9,13 @@ typedef struct {
 } House;
 
 void add_house(House houses[], int *n);
-void show_houses(const House houses[], int n);
-void search_house(const House houses[], int n);
+void show_houses(House houses[], int n);
+void search_house(House houses[], int n);
 void sort_by_day(House houses[], int n);
-int sum_guests(const House houses[], int idx, int n);
-void calc_food(const House houses[], int n, int *buuzper);
+int sum_guests(House houses[], int idx, int n);
+void calc_food(House houses[], int n, int *buuzper);
 void load_data(House houses[], int *n);
-void save_data(const House houses[], int n);
+void save_data(House houses[], int n);
 
 int main(void) {
     House houses[100];
@@ -35,7 +35,9 @@ int main(void) {
             case 4: sort_by_day(houses, n); break;
             case 5: calc_food(houses, n, &buuzper); break;
             case 0: save_data(houses, n); printf("Хадгалж гарлаа.\n"); break;
-            default: printf("Буруу утга оруулсан байна!\n"); break;
+        }
+        if(choice < 0 || choice > 5) { 
+            printf("Буруу утга оруулсан байна!\n");
         }
     }
     return 0;
@@ -43,10 +45,18 @@ int main(void) {
 
 void add_house(House houses[], int *n) {
     if (*n >= 100) { printf("Дүүрсэн байна.\n"); return; }
-    printf("Нэр: "); scanf("%s", houses[*n].housename);
-    printf("Хаяг: "); scanf("%s", houses[*n].address);
-    printf("Өдөр: "); scanf("%d", &houses[*n].visitday);
-    printf("Зочид: "); scanf("%d", &houses[*n].guests);
+    printf("Нэр: "); 
+    scanf("%99s", houses[*n].housename);
+    printf("Хаяг: ");
+    scanf("%99s", houses[*n].address);
+    printf("Өдөр: "); 
+   while (scanf("%d", &houses[*n].visitday) != 1 || houses[*n].visitday <= 0) {
+    printf("Буруу утга! Өдөр: ");
+    }
+    printf("Зочид: ");
+    while (scanf("%d", &houses[*n].guests) != 1 || houses[*n].guests < 0) {
+    printf("Буруу утга! Зочид: ");
+    }
     (*n)++;
     printf("Бүртгэгдлээ.\n");
 }
@@ -97,6 +107,14 @@ void calc_food(const House houses[], int n, int *buuzper) {
     printf("Нийт зочид: %d | Бууз: %d ш | Мах: %.2f кг | Гурил: %.2f кг\n", total, total_buuz, meat_kg, flour_kg);
 }
 
+void save_data(const House houses[], int n) {
+    FILE *fp = fopen("data/houses.txt", "w");
+    if (!fp) { printf("Файл хадгалж чадсангүй.\n"); return; }
+    for (int i = 0; i < n; i++)
+        fprintf(fp, "%s\t%s\t%d\t%d\n", houses[i].housename, houses[i].address, houses[i].visitday, houses[i].guests);
+    fclose(fp);
+}
+
 void load_data(House houses[], int *n) {
     FILE *fp = fopen("data/houses.txt", "r");
     int c = 0;
@@ -104,13 +122,5 @@ void load_data(House houses[], int *n) {
     while (c < 100 && fscanf(fp, " %99[^\t]\t%99[^\t]\t%d\t%d",
            houses[c].housename, houses[c].address, &houses[c].visitday, &houses[c].guests) == 4) c++;
     *n = c;
-    fclose(fp);
-}
-
-void save_data(const House houses[], int n) {
-    FILE *fp = fopen("data/houses.txt", "w");
-    if (!fp) { printf("Файл хадгалж чадсангүй.\n"); return; }
-    for (int i = 0; i < n; i++)
-        fprintf(fp, "%s\t%s\t%d\t%d\n", houses[i].housename, houses[i].address, houses[i].visitday, houses[i].guests);
     fclose(fp);
 }
